@@ -1,0 +1,118 @@
+/* ---- Shared section helpers ---- */
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-eyebrow {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  color: var(--slate);
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 1rem;
+  color: var(--gray);
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ---- Services ---- */
+.services {
+  padding: 96px 0;
+  background: var(--light);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  border: 1px solid #eee;
+  position: relative;
+  transition: box-shadow .25s, transform .25s;
+}
+.service-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.service-card__tag {
+  position: absolute;
+  top: 20px; right: 20px;
+  background: var(--gold-light);
+  color: var(--gold);
+  font-size: .72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.service-card__icon {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+.service-card__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 12px;
+}
+
+.service-card__desc {
+  font-size: .9rem;
+  color: var(--gray);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.service-card__link {
+  background: none;
+  color: var(--green);
+  font-size: .88rem;
+  font-weight: 600;
+  padding: 0;
+  transition: gap .2s;
+  letter-spacing: .01em;
+}
+.service-card__link:hover { color: var(--green-dark); }
+
+@media (max-width: 768px) {
+  .services {
+    padding: 56px 0;
+  }
+  .services__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .service-card {
+    padding: 24px 20px;
+  }
+  .service-card__icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+  }
+  .service-card__title {
+    font-size: 1.1rem;
+  }
+  .service-card__desc {
+    font-size: 0.92rem;
+    margin-bottom: 0;
+  }
+}

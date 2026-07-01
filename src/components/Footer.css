@@ -1,0 +1,105 @@
+.footer {
+  background: var(--slate);
+  color: rgba(255,255,255,0.7);
+  padding: 64px 0 0;
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.footer__logo-icon {
+  width: 32px; height: 32px;
+  background: var(--green);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  color: var(--white);
+}
+.footer__tagline { font-size: .88rem; line-height: 1.65; max-width: 280px; }
+
+.footer__nav-title {
+  font-weight: 700;
+  color: var(--white);
+  font-size: .82rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.footer__nav { display: flex; flex-direction: column; gap: 2px; }
+.footer__nav-link {
+  background: none;
+  text-align: left;
+  color: rgba(255,255,255,.65);
+  font-size: .9rem;
+  padding: 5px 0;
+  transition: color .2s;
+}
+.footer__nav-link:hover { color: var(--gold); }
+
+.footer__contact { display: flex; flex-direction: column; gap: 8px; }
+.footer__contact p,
+.footer__contact a { font-size: .88rem; color: rgba(255,255,255,.65); }
+.footer__contact a:hover { color: var(--gold); }
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  font-size: .82rem;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 48px 0 0;
+  }
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+  .footer__logo {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+  }
+  .footer__tagline {
+    font-size: 0.92rem;
+    max-width: none;
+    line-height: 1.6;
+  }
+  .footer__nav-title {
+    font-size: 0.78rem;
+    margin-bottom: 12px;
+  }
+  .footer__nav-link {
+    font-size: 0.95rem;
+    padding: 8px 0;
+  }
+  .footer__contact p,
+  .footer__contact a {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .footer__bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    padding: 24px 0;
+    font-size: 0.85rem;
+  }
+}

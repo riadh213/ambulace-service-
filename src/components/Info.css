@@ -1,0 +1,191 @@
+.info {
+  padding: 96px 0;
+  background: var(--light);
+}
+
+.info__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.info__content {
+  padding-right: 20px;
+}
+
+.info__cnas {
+  padding: 16px 20px;
+  background: var(--blue-light);
+  border-radius: 12px;
+  border-left: 4px solid var(--blue);
+  margin-bottom: 24px;
+}
+.info__cnas strong {
+  display: block;
+  color: var(--blue-dark);
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+.info__cnas p {
+  font-size: 0.9rem;
+  color: var(--slate);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.info__title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--slate);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.info__title em {
+  font-style: italic;
+  color: var(--blue);
+}
+
+.info__subtitle {
+  font-size: 1.1rem;
+  color: var(--gray);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.info__desc {
+  font-size: 1rem;
+  color: var(--slate);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.info__hours {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--blue-light);
+  border-radius: 12px;
+  border-left: 4px solid var(--blue);
+}
+.info__hours-icon {
+  font-size: 1.5rem;
+}
+.info__hours span:last-child {
+  font-size: 0.95rem;
+  color: var(--blue-dark);
+  font-weight: 500;
+}
+
+.info__services {
+  background: var(--white);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.info__services-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 24px;
+}
+
+.info__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info__list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--slate);
+  line-height: 1.5;
+}
+
+.info__list-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: var(--blue);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .info__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .info__content {
+    padding-right: 0;
+  }
+  .info__services {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .info {
+    padding: 56px 0;
+  }
+  .info__inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .info__cnas {
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+  .info__cnas strong {
+    font-size: 0.9rem;
+  }
+  .info__cnas p {
+    font-size: 0.88rem;
+  }
+  .info__title {
+    font-size: 1.55rem;
+    line-height: 1.3;
+  }
+  .info__subtitle {
+    font-size: 0.95rem;
+  }
+  .info__desc {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+  .info__services {
+    padding: 24px 20px;
+  }
+  .info__services-title {
+    font-size: 1.15rem;
+    margin-bottom: 20px;
+  }
+  .info__list {
+    gap: 14px;
+  }
+  .info__list-item {
+    font-size: 0.92rem;
+    gap: 10px;
+  }
+  .info__list-icon {
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+    margin-top: 1px;
+  }
+}

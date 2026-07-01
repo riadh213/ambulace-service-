@@ -1,0 +1,169 @@
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  transition: background .3s, box-shadow .3s;
+  padding: 18px 0;
+}
+.navbar--scrolled {
+  background: rgba(255,255,255,0.97);
+  box-shadow: 0 2px 20px rgba(0,0,0,.08);
+  padding: 12px 0;
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Logo */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--green);
+  white-space: nowrap;
+}
+.navbar__logo-icon {
+  width: 36px; height: 36px;
+  background: var(--green);
+  color: var(--white);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+
+/* Links */
+.navbar__links {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  margin-left: auto;
+}
+.navbar__link {
+  background: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--slate);
+  transition: color .2s, background .2s;
+}
+.navbar__link:hover { color: var(--green); background: var(--green-light); }
+.navbar__link--active { color: var(--green); font-weight: 600; }
+
+/* CTA */
+.navbar__cta { margin-left: 8px; white-space: nowrap; }
+
+/* Hero: navbar transparent over blue background */
+.navbar:not(.navbar--scrolled) .navbar__logo { color: var(--white); }
+.navbar:not(.navbar--scrolled) .navbar__burger span { background: var(--white); }
+
+/* Shared button styles */
+.btn {
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 600;
+  transition: all .2s;
+  border: none;
+}
+.btn--blue { background: var(--blue); color: var(--white); }
+.btn--blue:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,91,150,.35); }
+.btn--outline {
+  background: transparent;
+  border: 2px solid var(--white);
+  color: var(--white);
+}
+.btn--outline:hover { background: var(--white); color: var(--blue); }
+.btn--lg { padding: 14px 32px; font-size: 1rem; border-radius: 10px; }
+.btn--gold { background: var(--gold); color: var(--white); }
+.btn--gold:hover { background: #b07f1f; transform: translateY(-1px); }
+
+/* Burger */
+.navbar__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  padding: 4px;
+  margin-left: auto;
+}
+.navbar__burger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--slate);
+  border-radius: 2px;
+  transition: all .25s;
+}
+.navbar__burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navbar__burger.open span:nth-child(2) { opacity: 0; }
+.navbar__burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.navbar__mobile {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 24px;
+  background: var(--white);
+  border-top: 1px solid #eee;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease, padding .35s ease;
+}
+.navbar__mobile--open {
+  max-height: 360px;
+  padding: 12px 24px 20px;
+}
+.navbar__mobile-link {
+  background: none;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--slate);
+}
+.navbar__mobile-link:hover { background: var(--green-light); color: var(--green); }
+
+@media (max-width: 768px) {
+  .navbar { padding: 12px 0; }
+  .navbar--scrolled { padding: 10px 0; }
+
+  .navbar__inner { gap: 12px; }
+
+  .navbar__logo {
+    font-size: 1.05rem;
+    white-space: normal;
+    line-height: 1.2;
+    max-width: calc(100% - 48px);
+    text-align: left;
+  }
+
+  .navbar__links { display: none; }
+  .navbar__cta { display: none; }
+  .navbar__burger {
+    display: flex;
+    padding: 10px;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+  .navbar__mobile { display: flex; }
+  .navbar__mobile--open { max-height: 360px; }
+  .navbar__mobile-link {
+    padding: 14px 12px;
+    font-size: 1.05rem;
+  }
+  .navbar__mobile .btn {
+    margin-top: 8px;
+    width: 100%;
+  }
+}
