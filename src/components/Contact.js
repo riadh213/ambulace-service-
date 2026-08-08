@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import './Contact.css';
 
+const CONTACT_ENDPOINT = process.env.REACT_APP_CONTACT_ENDPOINT;
+const CONTACT_EMAIL = 'life.safe97@gmail.com';
+const CONTACT_PHONE = '05 63 49 80 19';
+
 const sujets = [
   'Demande d\'information',
   'Prise de rendez-vous',
@@ -14,6 +18,8 @@ export default function Contact() {
     prenom: '', nom: '', email: '', telephone: '', sujet: '', message: ''
   });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [errors, setErrors] = useState({});
 
   const validate = () => {
@@ -30,11 +36,40 @@ export default function Contact() {
     if (errors[e.target.name]) setErrors(er => ({ ...er, [e.target.name]: '' }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const e = validate();
     if (Object.keys(e).length) { setErrors(e); return; }
-    // TODO: integrate EmailJS or Formspree here
-    setSent(true);
+
+    if (!CONTACT_ENDPOINT) {
+      console.error('REACT_APP_CONTACT_ENDPOINT is not set: the contact form cannot send messages');
+      setSubmitError(
+        "L'envoi du formulaire n'est pas disponible pour le moment. " +
+        `Merci de nous écrire à ${CONTACT_EMAIL} ou de nous appeler au ${CONTACT_PHONE}.`
+      );
+      return;
+    }
+
+    setSending(true);
+    setSubmitError('');
+    try {
+      const res = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) {
+        throw new Error(`Contact endpoint responded with ${res.status} ${res.statusText}`);
+      }
+      setSent(true);
+    } catch (err) {
+      console.error('Contact form submission failed:', err);
+      setSubmitError(
+        "Votre message n'a pas pu être envoyé. Vérifiez votre connexion et réessayez, " +
+        `ou appelez-nous au ${CONTACT_PHONE}.`
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -92,7 +127,7 @@ export default function Contact() {
                 <span className="contact__success-icon">✓</span>
                 <h3>Message envoyé !</h3>
                 <p>Merci, nous vous répondrons dans les 24h.</p>
-                <button className="btn btn--blue" onClick={() => { setSent(false); setForm({ prenom:'',nom:'',email:'',telephone:'',sujet:'',message:'' }); }}>
+                <button className="btn btn--blue" onClick={() => { setSent(false); setSubmitError(''); setForm({ prenom:'',nom:'',email:'',telephone:'',sujet:'',message:'' }); }}>
                   Nouveau message
                 </button>
               </div>
@@ -133,8 +168,11 @@ export default function Contact() {
                   <textarea name="message" rows={5} value={form.message} onChange={handleChange} placeholder="Décrivez votre demande…" className={errors.message ? 'error' : ''} />
                   {errors.message && <span className="form-error">{errors.message}</span>}
                 </div>
-                <button className="btn btn--blue btn--lg" style={{width:'100%'}} onClick={handleSubmit}>
-                  Envoyer le message →
+                {submitError && (
+                  <p className="contact__submit-error" role="alert">{submitError}</p>
+                )}
+                <button className="btn btn--blue btn--lg" style={{width:'100%'}} onClick={handleSubmit} disabled={sending}>
+                  {sending ? 'Envoi en cours…' : 'Envoyer le message →'}
                 </button>
               </div>
             )}

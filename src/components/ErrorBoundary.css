@@ -1,0 +1,26 @@
+.error-boundary {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.error-boundary__title {
+  font-family: var(--font-display);
+  color: var(--slate);
+}
+
+.error-boundary__desc { color: var(--gray); max-width: 520px; }
+
+.error-boundary__desc a { color: var(--blue); font-weight: 600; }
+
+.error-boundary__detail {
+  font-size: .82rem;
+  color: var(--red);
+  word-break: break-word;
+  max-width: 520px;
+}

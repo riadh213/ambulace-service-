@@ -1,10 +1,10 @@
 import React from 'react';
 import heroBg from '../camilo-jimenez-vGu08RYjO-s-unsplash.jpg';
 import './Hero.css';
+import { scrollToSection } from '../utils/scroll';
 
 
 export default function Hero() {
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
     <div className="hero">
@@ -52,10 +52,10 @@ export default function Hero() {
             Transport sanitaire sur tout le territoire algérien.
           </p>
           <div className="hero__actions">
-            <button className="btn btn--blue btn--lg" onClick={() => scrollTo('contact')}>
+            <button className="btn btn--blue btn--lg" onClick={() => scrollToSection('contact')}>
               Nous contacter
             </button>
-            <button className="btn btn--outline btn--lg" onClick={() => scrollTo('services')}>
+            <button className="btn btn--outline btn--lg" onClick={() => scrollToSection('services')}>
               Nos services
             </button>
           </div>
@@ -63,7 +63,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="hero__scroll" onClick={() => scrollTo('services')}>
+      <div className="hero__scroll" onClick={() => scrollToSection('services')}>
         <span>Découvrir</span>
         <div className="hero__scroll-line" />
       </div>

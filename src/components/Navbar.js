@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './Navbar.css';
+import { scrollToSection } from '../utils/scroll';
 
 const links = [
   { id: 'accueil', label: 'Accueil' },
@@ -17,8 +18,8 @@ export default function Navbar({ active }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  const navigateTo = (id) => {
+    scrollToSection(id);
     setMenuOpen(false);
   };
 
@@ -26,7 +27,7 @@ export default function Navbar({ active }) {
     <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
         {/* Logo */}
-        <button className="navbar__logo" onClick={() => scrollTo('accueil')}>
+        <button className="navbar__logo" onClick={() => navigateTo('accueil')}>
           <span className="navbar__logo-text">Ambulance Life Safe</span>
         </button>
 
@@ -36,7 +37,7 @@ export default function Navbar({ active }) {
             <li key={l.id}>
               <button
                 className={`navbar__link ${active === l.id ? 'navbar__link--active' : ''}`}
-                onClick={() => scrollTo(l.id)}
+                onClick={() => navigateTo(l.id)}
               >
                 {l.label}
               </button>
@@ -45,7 +46,7 @@ export default function Navbar({ active }) {
         </ul>
 
         {/* CTA */}
-        <button className="btn btn--blue navbar__cta" onClick={() => scrollTo('contact')}>
+        <button className="btn btn--blue navbar__cta" onClick={() => navigateTo('contact')}>
           Prendre RDV
         </button>
 
@@ -62,11 +63,11 @@ export default function Navbar({ active }) {
       {/* Mobile menu */}
       <div className={`navbar__mobile ${menuOpen ? 'navbar__mobile--open' : ''}`}>
         {links.map(l => (
-          <button key={l.id} className="navbar__mobile-link" onClick={() => scrollTo(l.id)}>
+          <button key={l.id} className="navbar__mobile-link" onClick={() => navigateTo(l.id)}>
             {l.label}
           </button>
         ))}
-        <button className="btn btn--gold" onClick={() => scrollTo('contact')}>Prendre RDV</button>
+        <button className="btn btn--gold" onClick={() => navigateTo('contact')}>Prendre RDV</button>
       </div>
     </nav>
   );

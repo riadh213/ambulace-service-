@@ -1,5 +1,6 @@
 import React from 'react';
 import './Info.css';
+import { scrollToSection } from '../utils/scroll';
 
 const servicesList = [
   'Transport et évacuation des blessés ou malades aux destinations (hôpital, centre de soins, dialyse, radiologie, laboratoire... et inter wilaya)',
@@ -10,7 +11,6 @@ const servicesList = [
 ];
 
 export default function Info() {
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
     <div className="info">
@@ -43,7 +43,7 @@ export default function Info() {
                 </li>
               ))}
             </ul>
-            <button className="btn btn--blue btn--lg" style={{width:'100%', marginTop:'24px'}} onClick={() => scrollTo('contact')}>
+            <button className="btn btn--blue btn--lg" style={{width:'100%', marginTop:'24px'}} onClick={() => scrollToSection('contact')}>
               Nous Contacter
             </button>
           </div>

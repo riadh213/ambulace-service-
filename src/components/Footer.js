@@ -1,8 +1,8 @@
 import React from 'react';
 import './Footer.css';
+import { scrollToSection } from '../utils/scroll';
 
 export default function Footer() {
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
     <footer className="footer">
@@ -19,7 +19,7 @@ export default function Footer() {
           <div className="footer__nav">
             <p className="footer__nav-title">Navigation</p>
             {['accueil','services','contact'].map(id => (
-              <button key={id} className="footer__nav-link" onClick={() => scrollTo(id)}>
+              <button key={id} className="footer__nav-link" onClick={() => scrollToSection(id)}>
                 {id.charAt(0).toUpperCase() + id.slice(1)}
               </button>
             ))}

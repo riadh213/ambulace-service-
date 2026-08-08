@@ -78,6 +78,15 @@
 .form-group input.error,
 .form-group textarea.error { border-color: #ef4444; }
 .form-error { font-size: .78rem; color: #ef4444; margin-top: -2px; }
+.contact__submit-error {
+  font-size: .88rem;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.btn:disabled { opacity: .6; cursor: not-allowed; }
 
 /* Success */
 .contact__success {

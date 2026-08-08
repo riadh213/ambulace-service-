@@ -11,10 +11,18 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('accueil');
 
   useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') {
+      console.error('IntersectionObserver unavailable: navigation highlighting is disabled');
+      return undefined;
+    }
+
     const sections = ['accueil', 'services', 'contact'];
     const observers = sections.map(id => {
       const el = document.getElementById(id);
-      if (!el) return null;
+      if (!el) {
+        console.error(`Section "${id}" not found: it will never be highlighted in the navbar`);
+        return null;
+      }
       const obs = new IntersectionObserver(
         ([entry]) => { if (entry.isIntersecting) setActiveSection(id); },
         { threshold: 0.4 }
