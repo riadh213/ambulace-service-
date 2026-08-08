@@ -1,4 +1,5 @@
 import React from 'react';
+import { BRAND_NAME } from '../constants/site';
 import './About.css';
 
 const chiffres = [
@@ -26,7 +27,7 @@ export default function About() {
               Une expertise au service de votre réussite
             </h2>
             <p className="about__desc">
-              Fondée en 2016, Ambulance Life Safe est une structure algérienne dédiée à l'accompagnement des
+              Fondée en 2016, {BRAND_NAME} est une structure algérienne dédiée à l'accompagnement des
               particuliers et des entreprises dans leurs projets. Notre équipe pluridisciplinaire
               allie rigueur, proximité et innovation pour vous offrir les meilleures solutions.
             </p>
@@ -55,7 +56,7 @@ export default function About() {
             </div>
             <div className="about__quote">
               <p>"Notre mission : simplifier votre quotidien avec des solutions fiables et accessibles."</p>
-              <span>— L'équipe Ambulance Life Safe</span>
+              <span>— L'équipe {BRAND_NAME}</span>
             </div>
           </div>
         </div>

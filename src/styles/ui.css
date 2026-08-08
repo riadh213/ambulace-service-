@@ -1,0 +1,114 @@
+/* Shared UI primitives used across components: buttons, section headers, forms. */
+
+/* ---- Buttons ---- */
+.btn {
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 600;
+  transition: all .2s;
+  border: none;
+}
+.btn--blue { background: var(--blue); color: var(--white); }
+.btn--blue:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,91,150,.35); }
+.btn--outline {
+  background: transparent;
+  border: 2px solid var(--white);
+  color: var(--white);
+}
+.btn--outline:hover { background: var(--white); color: var(--blue); }
+.btn--lg { padding: 14px 32px; font-size: 1rem; border-radius: 10px; }
+.btn--gold { background: var(--gold); color: var(--white); }
+.btn--gold:hover { background: #b07f1f; transform: translateY(-1px); }
+
+/* ---- Section headers ---- */
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-eyebrow {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  color: var(--slate);
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 1rem;
+  color: var(--gray);
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ---- Forms ---- */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.form-group label { font-size: .82rem; font-weight: 600; color: var(--slate); }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 11px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: .92rem;
+  color: var(--slate);
+  background: var(--white);
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+  resize: vertical;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(2,132,199,.1);
+}
+.form-group input.error,
+.form-group textarea.error { border-color: #ef4444; }
+.form-error { font-size: .78rem; color: #ef4444; margin-top: -2px; }
+
+@media (max-width: 860px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .section-header { margin-bottom: 40px; }
+  .section-title { font-size: 1.65rem; line-height: 1.25; }
+  .section-sub { font-size: 0.95rem; line-height: 1.65; }
+  .section-eyebrow { font-size: 0.72rem; }
+
+  .btn { min-height: 48px; }
+  .btn--lg { padding: 14px 24px; font-size: 1rem; }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    font-size: 0.88rem;
+    margin-bottom: 2px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px;
+    padding: 14px 16px;
+    min-height: 48px;
+    border-radius: 10px;
+  }
+  .form-group textarea {
+    min-height: 130px;
+  }
+}

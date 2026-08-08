@@ -5,14 +5,14 @@ import Services from './components/Services';
 import Info from './components/Info';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { NAV_LINKS, SECTION_IDS } from './constants/site';
 import './App.css';
 
 export default function App() {
-  const [activeSection, setActiveSection] = useState('accueil');
+  const [activeSection, setActiveSection] = useState(SECTION_IDS.accueil);
 
   useEffect(() => {
-    const sections = ['accueil', 'services', 'contact'];
-    const observers = sections.map(id => {
+    const observers = NAV_LINKS.map(({ id }) => {
       const el = document.getElementById(id);
       if (!el) return null;
       const obs = new IntersectionObserver(
@@ -29,10 +29,10 @@ export default function App() {
     <div className="app">
       <Navbar active={activeSection} />
       <main>
-        <section id="accueil"><Hero /></section>
-        <section id="services"><Services /></section>
-        <section id="info"><Info /></section>
-        <section id="contact"><Contact /></section>
+        <section id={SECTION_IDS.accueil}><Hero /></section>
+        <section id={SECTION_IDS.services}><Services /></section>
+        <section id={SECTION_IDS.info}><Info /></section>
+        <section id={SECTION_IDS.contact}><Contact /></section>
       </main>
       <Footer />
     </div>

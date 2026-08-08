@@ -1,4 +1,5 @@
 import React from 'react';
+import { BRAND_NAME } from '../constants/site';
 import './Services.css';
 
 const services = [
@@ -36,9 +37,9 @@ export default function Services() {
       <div className="container">
         <div className="section-header">
           <span className="section-eyebrow">Nos services</span>
-          <h2 className="section-title">Ambulance Life Safe</h2>
+          <h2 className="section-title">{BRAND_NAME}</h2>
           <p className="section-sub">
-            Le service de transport adapté à vos besoins. Ambulance Life Safe est le meilleur choix en terme de transports sanitaires.
+            Le service de transport adapté à vos besoins. {BRAND_NAME} est le meilleur choix en terme de transports sanitaires.
           </p>
         </div>
 

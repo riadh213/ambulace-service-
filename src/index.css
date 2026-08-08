@@ -1,3 +1,5 @@
+@import './styles/ui.css';
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -59,12 +61,4 @@ button { cursor: pointer; font-family: var(--font-body); border: none; }
 
 @media (max-width: 768px) {
   .container { padding: 0 20px; }
-
-  .section-header { margin-bottom: 40px; }
-  .section-title { font-size: 1.65rem; line-height: 1.25; }
-  .section-sub { font-size: 0.95rem; line-height: 1.65; }
-  .section-eyebrow { font-size: 0.72rem; }
-
-  .btn { min-height: 48px; }
-  .btn--lg { padding: 14px 24px; font-size: 1rem; }
 }
