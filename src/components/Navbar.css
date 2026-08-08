@@ -64,27 +64,6 @@
 .navbar:not(.navbar--scrolled) .navbar__logo { color: var(--white); }
 .navbar:not(.navbar--scrolled) .navbar__burger span { background: var(--white); }
 
-/* Shared button styles */
-.btn {
-  padding: 10px 22px;
-  border-radius: 8px;
-  font-size: .9rem;
-  font-weight: 600;
-  transition: all .2s;
-  border: none;
-}
-.btn--blue { background: var(--blue); color: var(--white); }
-.btn--blue:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,91,150,.35); }
-.btn--outline {
-  background: transparent;
-  border: 2px solid var(--white);
-  color: var(--white);
-}
-.btn--outline:hover { background: var(--white); color: var(--blue); }
-.btn--lg { padding: 14px 32px; font-size: 1rem; border-radius: 10px; }
-.btn--gold { background: var(--gold); color: var(--white); }
-.btn--gold:hover { background: #b07f1f; transform: translateY(-1px); }
-
 /* Burger */
 .navbar__burger {
   display: none;

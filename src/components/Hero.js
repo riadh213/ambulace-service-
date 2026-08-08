@@ -1,11 +1,11 @@
 import React from 'react';
 import heroBg from '../camilo-jimenez-vGu08RYjO-s-unsplash.jpg';
+import { CONTACT, SECTION_IDS } from '../constants/site';
+import { scrollToSection } from '../utils/scroll';
 import './Hero.css';
 
 
 export default function Hero() {
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-
   return (
     <div className="hero">
       <img
@@ -30,15 +30,13 @@ export default function Hero() {
       <div className="container hero__inner">
         {/* Phone banner */}
         <div className="hero__phone-banner">
-          <a className="hero__phone-number" href="tel:0563498019">
-            <span className="hero__phone-icon">📞</span>
-            <span className="hero__phone-text">05 63 49 80 19</span>
-          </a>
-          <a className="hero__phone-number" href="tel:0776838247">
-            <span className="hero__phone-icon">📞</span>
-            <span className="hero__phone-text">07 76 83 82 47</span>
-          </a>
-          <div className="hero__availability">24H / 24 et 7J / 7</div>
+          {CONTACT.phones.map(p => (
+            <a key={p.tel} className="hero__phone-number" href={`tel:${p.tel}`}>
+              <span className="hero__phone-icon">📞</span>
+              <span className="hero__phone-text">{p.display}</span>
+            </a>
+          ))}
+          <div className="hero__availability">{CONTACT.availability}</div>
         </div>
 
         {/* Left: text */}
@@ -52,10 +50,10 @@ export default function Hero() {
             Transport sanitaire sur tout le territoire algérien.
           </p>
           <div className="hero__actions">
-            <button className="btn btn--blue btn--lg" onClick={() => scrollTo('contact')}>
+            <button className="btn btn--blue btn--lg" onClick={() => scrollToSection(SECTION_IDS.contact)}>
               Nous contacter
             </button>
-            <button className="btn btn--outline btn--lg" onClick={() => scrollTo('services')}>
+            <button className="btn btn--outline btn--lg" onClick={() => scrollToSection(SECTION_IDS.services)}>
               Nos services
             </button>
           </div>
@@ -63,7 +61,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="hero__scroll" onClick={() => scrollTo('services')}>
+      <div className="hero__scroll" onClick={() => scrollToSection(SECTION_IDS.services)}>
         <span>Découvrir</span>
         <div className="hero__scroll-line" />
       </div>

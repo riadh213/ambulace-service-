@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import FormField from './FormField';
+import { CONTACT } from '../constants/site';
 import './Contact.css';
 
 const sujets = [
@@ -9,10 +11,12 @@ const sujets = [
   'Autre',
 ];
 
+const EMPTY_FORM = {
+  prenom: '', nom: '', email: '', telephone: '', sujet: '', message: ''
+};
+
 export default function Contact() {
-  const [form, setForm] = useState({
-    prenom: '', nom: '', email: '', telephone: '', sujet: '', message: ''
-  });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [sent, setSent] = useState(false);
   const [errors, setErrors] = useState({});
 
@@ -58,22 +62,26 @@ export default function Contact() {
                 <span className="contact__info-icon">📍</span>
                 <div>
                   <p className="contact__info-label">Adresse</p>
-                  <p className="contact__info-val">Alger, Algérie</p>
+                  <p className="contact__info-val">{CONTACT.address}</p>
                 </div>
               </div>
               <div className="contact__info-item">
                 <span className="contact__info-icon">📞</span>
                 <div>
                   <p className="contact__info-label">Téléphone</p>
-                  <a className="contact__info-val contact__info-link" href="tel:0563498019">05 63 49 80 19</a><br />
-                  <a className="contact__info-val contact__info-link" href="tel:0776838247">07 76 83 82 47</a>
+                  {CONTACT.phones.map((p, i) => (
+                    <React.Fragment key={p.tel}>
+                      {i > 0 && <br />}
+                      <a className="contact__info-val contact__info-link" href={`tel:${p.tel}`}>{p.display}</a>
+                    </React.Fragment>
+                  ))}
                 </div>
               </div>
               <div className="contact__info-item">
                 <span className="contact__info-icon">✉️</span>
                 <div>
                   <p className="contact__info-label">Email</p>
-                  <a className="contact__info-val contact__info-link" href="mailto:life.safe97@gmail.com">life.safe97@gmail.com</a>
+                  <a className="contact__info-val contact__info-link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
                 </div>
               </div>
             </div>
@@ -92,47 +100,22 @@ export default function Contact() {
                 <span className="contact__success-icon">✓</span>
                 <h3>Message envoyé !</h3>
                 <p>Merci, nous vous répondrons dans les 24h.</p>
-                <button className="btn btn--blue" onClick={() => { setSent(false); setForm({ prenom:'',nom:'',email:'',telephone:'',sujet:'',message:'' }); }}>
+                <button className="btn btn--blue" onClick={() => { setSent(false); setForm(EMPTY_FORM); }}>
                   Nouveau message
                 </button>
               </div>
             ) : (
               <div className="contact__form">
                 <div className="form-row">
-                  <div className="form-group">
-                    <label>Prénom *</label>
-                    <input name="prenom" value={form.prenom} onChange={handleChange} placeholder="Votre prénom" className={errors.prenom ? 'error' : ''} />
-                    {errors.prenom && <span className="form-error">{errors.prenom}</span>}
-                  </div>
-                  <div className="form-group">
-                    <label>Nom *</label>
-                    <input name="nom" value={form.nom} onChange={handleChange} placeholder="Votre nom" className={errors.nom ? 'error' : ''} />
-                    {errors.nom && <span className="form-error">{errors.nom}</span>}
-                  </div>
+                  <FormField label="Prénom *" name="prenom" value={form.prenom} onChange={handleChange} error={errors.prenom} placeholder="Votre prénom" />
+                  <FormField label="Nom *" name="nom" value={form.nom} onChange={handleChange} error={errors.nom} placeholder="Votre nom" />
                 </div>
                 <div className="form-row">
-                  <div className="form-group">
-                    <label>Email *</label>
-                    <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="votre@email.com" className={errors.email ? 'error' : ''} />
-                    {errors.email && <span className="form-error">{errors.email}</span>}
-                  </div>
-                  <div className="form-group">
-                    <label>Téléphone</label>
-                    <input name="telephone" value={form.telephone} onChange={handleChange} placeholder="+213 XX XX XX XX" />
-                  </div>
+                  <FormField label="Email *" name="email" type="email" value={form.email} onChange={handleChange} error={errors.email} placeholder="votre@email.com" />
+                  <FormField label="Téléphone" name="telephone" value={form.telephone} onChange={handleChange} placeholder="+213 XX XX XX XX" />
                 </div>
-                <div className="form-group">
-                  <label>Sujet</label>
-                  <select name="sujet" value={form.sujet} onChange={handleChange}>
-                    <option value="">Choisir un sujet…</option>
-                    {sujets.map(s => <option key={s}>{s}</option>)}
-                  </select>
-                </div>
-                <div className="form-group">
-                  <label>Message *</label>
-                  <textarea name="message" rows={5} value={form.message} onChange={handleChange} placeholder="Décrivez votre demande…" className={errors.message ? 'error' : ''} />
-                  {errors.message && <span className="form-error">{errors.message}</span>}
-                </div>
+                <FormField as="select" label="Sujet" name="sujet" value={form.sujet} onChange={handleChange} placeholder="Choisir un sujet…" options={sujets} />
+                <FormField as="textarea" label="Message *" name="message" rows={5} value={form.message} onChange={handleChange} error={errors.message} placeholder="Décrivez votre demande…" />
                 <button className="btn btn--blue btn--lg" style={{width:'100%'}} onClick={handleSubmit}>
                   Envoyer le message →
                 </button>
