@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import './Contact.css';
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+const PHONE_RE = /^[+0-9][0-9\s().-]{5,19}$/;
+
+const LIMITS = { prenom: 50, nom: 50, email: 254, telephone: 20, message: 2000 };
+
 const sujets = [
   'Demande d\'information',
   'Prise de rendez-vous',
@@ -19,15 +24,22 @@ export default function Contact() {
   const validate = () => {
     const e = {};
     if (!form.prenom.trim()) e.prenom = 'Champ requis';
+    else if (form.prenom.trim().length > LIMITS.prenom) e.prenom = `Maximum ${LIMITS.prenom} caractères`;
     if (!form.nom.trim()) e.nom = 'Champ requis';
-    if (!form.email.includes('@')) e.email = 'Email invalide';
+    else if (form.nom.trim().length > LIMITS.nom) e.nom = `Maximum ${LIMITS.nom} caractères`;
+    if (!EMAIL_RE.test(form.email.trim()) || form.email.trim().length > LIMITS.email) e.email = 'Email invalide';
+    if (form.telephone.trim() && !PHONE_RE.test(form.telephone.trim())) e.telephone = 'Numéro invalide';
+    if (form.sujet && !sujets.includes(form.sujet)) e.sujet = 'Sujet invalide';
     if (!form.message.trim()) e.message = 'Champ requis';
+    else if (form.message.trim().length > LIMITS.message) e.message = `Maximum ${LIMITS.message} caractères`;
     return e;
   };
 
   const handleChange = (e) => {
-    setForm(f => ({ ...f, [e.target.name]: e.target.value }));
-    if (errors[e.target.name]) setErrors(er => ({ ...er, [e.target.name]: '' }));
+    const { name, value } = e.target;
+    const limit = LIMITS[name];
+    setForm(f => ({ ...f, [name]: limit ? value.slice(0, limit) : value }));
+    if (errors[name]) setErrors(er => ({ ...er, [name]: '' }));
   };
 
   const handleSubmit = () => {
@@ -101,24 +113,25 @@ export default function Contact() {
                 <div className="form-row">
                   <div className="form-group">
                     <label>Prénom *</label>
-                    <input name="prenom" value={form.prenom} onChange={handleChange} placeholder="Votre prénom" className={errors.prenom ? 'error' : ''} />
+                    <input name="prenom" maxLength={LIMITS.prenom} value={form.prenom} onChange={handleChange} placeholder="Votre prénom" className={errors.prenom ? 'error' : ''} />
                     {errors.prenom && <span className="form-error">{errors.prenom}</span>}
                   </div>
                   <div className="form-group">
                     <label>Nom *</label>
-                    <input name="nom" value={form.nom} onChange={handleChange} placeholder="Votre nom" className={errors.nom ? 'error' : ''} />
+                    <input name="nom" maxLength={LIMITS.nom} value={form.nom} onChange={handleChange} placeholder="Votre nom" className={errors.nom ? 'error' : ''} />
                     {errors.nom && <span className="form-error">{errors.nom}</span>}
                   </div>
                 </div>
                 <div className="form-row">
                   <div className="form-group">
                     <label>Email *</label>
-                    <input type="email" name="email" value={form.email} onChange={handleChange} placeholder="votre@email.com" className={errors.email ? 'error' : ''} />
+                    <input type="email" name="email" maxLength={LIMITS.email} value={form.email} onChange={handleChange} placeholder="votre@email.com" className={errors.email ? 'error' : ''} />
                     {errors.email && <span className="form-error">{errors.email}</span>}
                   </div>
                   <div className="form-group">
                     <label>Téléphone</label>
-                    <input name="telephone" value={form.telephone} onChange={handleChange} placeholder="+213 XX XX XX XX" />
+                    <input type="tel" name="telephone" maxLength={LIMITS.telephone} value={form.telephone} onChange={handleChange} placeholder="+213 XX XX XX XX" className={errors.telephone ? 'error' : ''} />
+                    {errors.telephone && <span className="form-error">{errors.telephone}</span>}
                   </div>
                 </div>
                 <div className="form-group">
@@ -127,10 +140,11 @@ export default function Contact() {
                     <option value="">Choisir un sujet…</option>
                     {sujets.map(s => <option key={s}>{s}</option>)}
                   </select>
+                  {errors.sujet && <span className="form-error">{errors.sujet}</span>}
                 </div>
                 <div className="form-group">
                   <label>Message *</label>
-                  <textarea name="message" rows={5} value={form.message} onChange={handleChange} placeholder="Décrivez votre demande…" className={errors.message ? 'error' : ''} />
+                  <textarea name="message" rows={5} maxLength={LIMITS.message} value={form.message} onChange={handleChange} placeholder="Décrivez votre demande…" className={errors.message ? 'error' : ''} />
                   {errors.message && <span className="form-error">{errors.message}</span>}
                 </div>
                 <button className="btn btn--blue btn--lg" style={{width:'100%'}} onClick={handleSubmit}>
