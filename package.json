@@ -8,9 +8,16 @@
     "react-scripts": "5.0.1",
     "lucide-react": "^0.383.0"
   },
+  "overrides": {
+    "nth-check": "^2.1.1",
+    "postcss": "^8.5.26",
+    "serialize-javascript": "^7.1.0",
+    "underscore": "^1.13.8",
+    "uuid": "^11.1.1"
+  },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "INLINE_RUNTIME_CHUNK=false react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
